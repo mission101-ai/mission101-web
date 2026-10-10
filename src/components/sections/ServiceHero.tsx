@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/localePath';
 
 interface ServiceHeroProps {
   serviceSlug: string;
@@ -10,8 +11,7 @@ export const ServiceHero = ({ serviceSlug }: ServiceHeroProps) => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
 
-  const langPrefix = currentLanguage === 'ua' ? 'ua' : 'en';
-  const servicesUrl = `/${langPrefix}/#services`;
+  const servicesUrl = `${localePath(currentLanguage)}#services`;
 
   return (
     <section className="relative py-20 md:py-32 overflow-hidden bg-gradient-to-br from-white via-blue-50/30 to-blue-50/30">

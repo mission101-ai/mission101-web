@@ -2,6 +2,7 @@ import { Calendar, MapPin, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
 import { Link } from 'react-router-dom';
+import { localePath } from '@/lib/localePath';
 
 const EVENTS = ['uzhhorod-2026-03-18'] as const;
 
@@ -56,7 +57,7 @@ export const EventsList = () => {
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">{briefDescription}</p>
                 <Link
-                  to={`/${currentLanguage}/events/${slug}`}
+                  to={localePath(currentLanguage, `/events/${slug}`)}
                   className="inline-flex items-center gap-2 text-uzhhorod font-semibold hover:text-[#2d4e73] transition-colors group/link"
                 >
                   {t('events.list.learnMore')}

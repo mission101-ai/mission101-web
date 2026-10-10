@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Linkedin, Mail, Instagram, Youtube, Facebook } from 'lucide-react';
 import { trackContactClick } from '@/lib/tracking';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/localePath';
 
 interface FooterSectionProps {
   isUzhhorodPage?: boolean;
@@ -12,8 +13,6 @@ export const FooterSection = ({ isUzhhorodPage = false }: FooterSectionProps) =>
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
   const currentYear = new Date().getFullYear();
-  const langPrefix = currentLanguage === 'ua' ? 'ua' : 'en';
-
   return (
     <footer className="py-12 px-6 border-t border-gray-200">
       <div className="max-w-6xl mx-auto">
@@ -33,19 +32,19 @@ export const FooterSection = ({ isUzhhorodPage = false }: FooterSectionProps) =>
           <div className="flex flex-col items-center md:items-start gap-2 text-sm">
             <span className="font-semibold text-[#3a6291]">{t('footer.linksTitle')}</span>
             <Link
-              to={`/${langPrefix}/products/image-resizer`}
+              to={localePath(currentLanguage, '/products/image-resizer')}
               className="text-gray-600 hover:text-uzhhorod transition-colors"
             >
               {t('products.imageResizer.name')}
             </Link>
             <Link
-              to={`/${langPrefix}/products/legal`}
+              to={localePath(currentLanguage, '/products/legal')}
               className="text-gray-600 hover:text-uzhhorod transition-colors"
             >
               {t('products.legal.name')}
             </Link>
             <Link
-              to={`/${langPrefix}/uzhhorod`}
+              to={localePath(currentLanguage, '/uzhhorod')}
               className="text-gray-600 hover:text-uzhhorod transition-colors"
             >
               {t('footer.uzhhorodLink')}

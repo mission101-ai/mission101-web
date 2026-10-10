@@ -1,13 +1,13 @@
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/localePath';
 
 export const ServiceCTA = () => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
 
-  const langPrefix = currentLanguage === 'ua' ? 'ua' : 'en';
-  const contactUrl = `/${langPrefix}/#contact`;
+  const contactUrl = `${localePath(currentLanguage)}#contact`;
 
   return (
     <section className="py-20 bg-white">

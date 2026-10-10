@@ -40,10 +40,10 @@ const PRODUCT_EVENT_ROUTE_SEGMENTS = [
 export function getAllPrerenderRoutes() {
   const routes = [];
 
-  // Language homes. English's canonical is the apex URL for both `/` and `/en/`
-  // (see SEO.tsx's isEnglishHome handling); Ukrainian's canonical is self-referential.
+  // Language homes. Preferred English home is apex `/` only — `/en/` is a redirect
+  // stub (public/en/index.html), not a prerendered duplicate homepage.
+  // Ukrainian's canonical is self-referential at `/ua/`.
   routes.push({ urlPath: '/', destSegments: [], expectedCanonical: `${BASE_URL}/` });
-  routes.push({ urlPath: '/en/', destSegments: ['en'], expectedCanonical: `${BASE_URL}/` });
   routes.push({ urlPath: '/ua/', destSegments: ['ua'], expectedCanonical: `${BASE_URL}/ua/` });
 
   // Uzhhorod

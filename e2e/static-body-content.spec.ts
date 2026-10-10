@@ -7,7 +7,7 @@ async function getMainText(page: Page): Promise<string> {
 
 test.describe('Static body content (no JavaScript execution)', () => {
   const routes: { path: string; expectSubstring: string }[] = [
-    { path: '/en/', expectSubstring: 'Mission101' },
+    { path: '/', expectSubstring: 'Mission101' },
     { path: '/ua/', expectSubstring: 'Mission101' },
     { path: '/en/uzhhorod/', expectSubstring: 'Uzhhorod' },
     { path: '/en/services/voice-agents/', expectSubstring: 'voice agent' },

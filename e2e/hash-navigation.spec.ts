@@ -76,7 +76,8 @@ test.describe('Hash Navigation', () => {
       await expect(contactLink).toBeVisible();
       await contactLink.click();
 
-      await page.waitForURL(/\/en\/.*#contact/, { timeout: 5000 });
+      // English home is apex `/`, so CTAs land on `/#contact`
+      await page.waitForURL(/\/(?:en\/)?(?:\?.*)?#contact/, { timeout: 5000 });
 
       expect(page.url()).toContain('#contact');
       await expect(page.locator('#contact')).toBeAttached();
@@ -124,7 +125,7 @@ test.describe('Hash Navigation', () => {
       await expect(contactLink).toBeVisible();
       await contactLink.click();
 
-      await page.waitForURL(/\/en\/.*#contact/, { timeout: 5000 });
+      await page.waitForURL(/\/(?:en\/)?(?:\?.*)?#contact/, { timeout: 5000 });
 
       expect(page.url()).toContain('#contact');
       await expect(page.locator('#contact')).toBeAttached();
@@ -156,7 +157,7 @@ test.describe('Hash Navigation', () => {
       await expect(contactLink).toBeVisible();
       await contactLink.click();
 
-      await page.waitForURL(/\/en\/.*#contact/, { timeout: 5000 });
+      await page.waitForURL(/\/(?:en\/)?(?:\?.*)?#contact/, { timeout: 5000 });
 
       expect(page.url()).toContain('#contact');
       await expect(page.locator('#contact')).toBeAttached();

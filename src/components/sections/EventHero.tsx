@@ -2,6 +2,7 @@ import { ChevronRight, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
 import { Link } from 'react-router-dom';
+import { localePath } from '@/lib/localePath';
 
 interface EventHeroProps {
   eventSlug: string;
@@ -11,7 +12,7 @@ export const EventHero = ({ eventSlug }: EventHeroProps) => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
 
-  const eventsUrl = `/${currentLanguage}/events`;
+  const eventsUrl = localePath(currentLanguage, '/events');
 
   return (
     <section className="relative py-20 md:py-32 overflow-hidden bg-gradient-to-br from-white via-blue-50/30 to-blue-50/30">

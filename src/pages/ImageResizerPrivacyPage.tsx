@@ -5,12 +5,12 @@ import { useLanguage } from '@/context/LanguageContext';
 import { UzhhorodNav } from '@/components/UzhhorodNav';
 import { FooterSection } from '@/components/sections/FooterSection';
 import { SEO } from '@/components/SEO';
+import { localePath } from '@/lib/localePath';
 
 const ImageResizerPrivacyPage = () => {
   const { t } = useTranslation();
   const { currentLanguage } = useLanguage();
-  const langPrefix = currentLanguage === 'ua' ? 'ua' : 'en';
-  const productPath = `/${langPrefix}/products/image-resizer`;
+  const productPath = localePath(currentLanguage, '/products/image-resizer');
 
   useEffect(() => {
     window.scrollTo(0, 0);

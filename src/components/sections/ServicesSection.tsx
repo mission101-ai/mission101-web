@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollTrigger } from '../ScrollTrigger';
 import { Phone, BarChart3, Globe, Bot, Megaphone, Sparkles, ArrowRight, Workflow, GraduationCap } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/localePath';
 
 const serviceIcons = [Workflow, GraduationCap, Phone, Bot, Sparkles, Megaphone, Globe, BarChart3];
 const serviceSlugs = [
@@ -52,7 +53,7 @@ export const ServicesSection = () => {
             return (
               <ScrollTrigger key={index}>
                 <Link
-                  to={`/${currentLanguage}/services/${slug}`}
+                  to={localePath(currentLanguage, `/services/${slug}`)}
                   className="block h-full"
                 >
                   <div className="bg-white border-2 border-gray-200 rounded-xl p-8 hover:border-transparent hover:shadow-2xl transition-all duration-500 group h-full relative overflow-hidden transform hover:-translate-y-2">

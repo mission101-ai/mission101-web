@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Cog, TrendingDown, Sparkles, TrendingUp, ArrowRight, Workflow, GraduationCap, Phone, Bot, Megaphone, Globe, BarChart3 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/localePath';
 
 const uzhhorodServiceLinks = [
   'digital-transformation-strategy',
@@ -81,7 +82,7 @@ export const UzhhorodServices = () => {
                 </div>
 
                 <Link
-                  to={`/${currentLanguage}/services/${uzhhorodServiceLinks[index]}`}
+                  to={localePath(currentLanguage, `/services/${uzhhorodServiceLinks[index]}`)}
                   className="inline-flex items-center gap-2 text-uzhhorod font-medium text-sm hover:text-[#3a6291] transition-colors"
                 >
                   {t('services.learnMore')}

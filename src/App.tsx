@@ -3,7 +3,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+
+/** Collapse /en and /en/ onto preferred English home `/`, preserving query/hash. */
+const RedirectEnHomeToApex = () => {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/', search, hash }} replace />;
+};
 import Index from "./pages/Index";
 import Uzhhorod from "./pages/Uzhhorod";
 import ServicePage from "./pages/ServicePage";
@@ -35,8 +41,9 @@ const App = () => {
           <LanguageProvider>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/en" element={<Index />} />
-              <Route path="/en/" element={<Index />} />
+              {/* Preferred English home is apex `/`; collapse /en variants. */}
+              <Route path="/en" element={<RedirectEnHomeToApex />} />
+              <Route path="/en/" element={<RedirectEnHomeToApex />} />
               <Route path="/ua" element={<Index />} />
               <Route path="/ua/" element={<Index />} />
               <Route path="/ua/uzhhorod" element={<Uzhhorod />} />

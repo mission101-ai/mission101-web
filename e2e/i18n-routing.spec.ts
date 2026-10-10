@@ -9,22 +9,17 @@ test.describe('i18n Routing', () => {
     await expect(page.locator('#root')).toBeVisible();
   });
 
-  test('/en route should be accessible without 404', async ({ page }) => {
-    const response = await page.goto('/en', { waitUntil: 'networkidle' });
-    expect([200, 301]).toContain(response?.status() || 0);
-    
-    // Check that the page loaded properly
+  test('/en route redirects to preferred English home `/`', async ({ page }) => {
+    await page.goto('/en', { waitUntil: 'networkidle' });
+    await expect(page).toHaveURL(/\/(?:\?.*)?(?:#.*)?$/);
+    expect(new URL(page.url()).pathname).toBe('/');
     await expect(page.locator('#root')).toBeAttached();
-    await page.waitForLoadState('domcontentloaded');
   });
 
-  test('/en/ route with trailing slash should be accessible', async ({ page }) => {
-    const response = await page.goto('/en/', { waitUntil: 'networkidle' });
-    expect(response?.status()).toBe(200);
-    
-    // Check that the page loaded properly
+  test('/en/ route redirects to preferred English home `/`', async ({ page }) => {
+    await page.goto('/en/', { waitUntil: 'networkidle' });
+    expect(new URL(page.url()).pathname).toBe('/');
     await expect(page.locator('#root')).toBeAttached();
-    await page.waitForLoadState('domcontentloaded');
   });
 
   test('/ua route should be accessible without 404', async ({ page }) => {
@@ -53,70 +48,65 @@ test.describe('i18n Routing', () => {
   });
 
   test('different language routes serve different HTML', async ({ page }) => {
-    // Get English page HTML
-    await page.goto('/en/', { waitUntil: 'networkidle' });
+    // Preferred English home is apex `/`
+    await page.goto('/', { waitUntil: 'networkidle' });
     const enTitle = await page.title();
-    
-    // Get Ukrainian page HTML
+
     await page.goto('/ua/', { waitUntil: 'networkidle' });
     const uaTitle = await page.title();
-    
-    // Titles should be different for different languages
+
     expect(enTitle).not.toBe(uaTitle);
     expect(enTitle).toContain('AI Automation');
     expect(uaTitle).toContain('ШІ-автоматизації');
   });
 
   test('language routes are accessible and distinct', async ({ page }) => {
-    // Test that all language variations are accessible
     const routes = ['/', '/en', '/en/', '/ua', '/ua/'];
-    
+
     for (const route of routes) {
-      const response = await page.goto(route, { waitUntil: 'networkidle' });
-      const status = response?.status();
-      
-      // Should either be 200 (direct) or 301 (redirect)
-      expect([200, 301]).toContain(status || 0);
+      await page.goto(route, { waitUntil: 'networkidle' });
+      // /en and /en/ must land on preferred English home
+      if (route === '/en' || route === '/en/') {
+        expect(new URL(page.url()).pathname).toBe('/');
+      } else if (route === '/ua' || route === '/ua/') {
+        expect(new URL(page.url()).pathname).toMatch(/^\/ua\/?$/);
+      } else {
+        expect(new URL(page.url()).pathname).toBe('/');
+      }
+      await expect(page.locator('#root')).toBeAttached();
     }
   });
 
   test('HTML lang attribute should match route language', async ({ page }) => {
-    // Test English route
-    await page.goto('/en/', { waitUntil: 'networkidle' });
-    
+    await page.goto('/', { waitUntil: 'networkidle' });
+
     let htmlLang = await page.locator('html').getAttribute('lang');
     expect(htmlLang).toBe('en');
-    
-    // Test Ukrainian route
+
     await page.goto('/ua/', { waitUntil: 'networkidle' });
-    
+
     htmlLang = await page.locator('html').getAttribute('lang');
     expect(htmlLang).toBe('uk');
   });
 
-  test('routes without trailing slash redirect to version with trailing slash', async ({ page }) => {
-    // Test that /en redirects to /en/
+  test('/en and /en/ redirect to apex; /ua redirects to /ua/', async ({ page }) => {
     await page.goto('/en', { waitUntil: 'networkidle' });
-    expect(page.url()).toContain('/en/');
-    expect(page.url()).toMatch(/\/en\/$/);
-    
-    // Test that /ua redirects to /ua/
+    expect(new URL(page.url()).pathname).toBe('/');
+
+    await page.goto('/en/', { waitUntil: 'networkidle' });
+    expect(new URL(page.url()).pathname).toBe('/');
+
     await page.goto('/ua', { waitUntil: 'networkidle' });
-    expect(page.url()).toContain('/ua/');
-    expect(page.url()).toMatch(/\/ua\/$/);
+    expect(page.url()).toMatch(/\/ua\/?$/);
   });
 
-  test('/en/ should render actual content, not blank page', async ({ page }) => {
+  test('/en/ redirect lands on homepage content', async ({ page }) => {
     await page.goto('/en/', { waitUntil: 'networkidle' });
-    
-    // Wait for React to mount and render content
+    expect(new URL(page.url()).pathname).toBe('/');
+
     await page.waitForSelector('#root', { state: 'attached' });
-    
-    // Check that root div has actual content (React has rendered)
     const rootContent = await page.locator('#root').innerHTML();
-    expect(rootContent.length).toBeGreaterThan(100); // Should have substantial content
-    
-    // Verify specific content is visible (from HeroSection)
+    expect(rootContent.length).toBeGreaterThan(100);
     await expect(page.locator('body')).toContainText('Mission101.ai');
   });
 

@@ -1,8 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { shouldUseUkrainian } from '@/services/geolocation';
-
 type Language = 'en' | 'ua';
 
 interface LanguageContextType {
@@ -25,15 +23,11 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   // Initialize language on mount
   useEffect(() => {
     const initializeLanguage = async () => {
-      // Don't block rendering - let content show immediately
-      // setIsLoading(true); // Removed to prevent black screen
-
-      // Check URL first - if user is on /en or /ua, use that
       const pathSegments = location.pathname.split('/').filter(Boolean);
       const urlLang = pathSegments[0];
-      
+
+      // Explicit locale prefix in the URL wins.
       if (urlLang === 'en' || urlLang === 'ua') {
-        // URL has explicit language, use it
         setCurrentLanguage(urlLang);
         await i18n.changeLanguage(urlLang);
         localStorage.setItem(LANGUAGE_STORAGE_KEY, urlLang);
@@ -41,33 +35,13 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         return;
       }
 
-      // Check localStorage for saved preference
-      const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) as Language | null;
-      
-      if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ua')) {
-        // User has a saved preference
-        setCurrentLanguage(savedLanguage);
-        await i18n.changeLanguage(savedLanguage);
-        setIsLoading(false);
-        return;
-      }
-
-      // No saved preference and no URL language - detect based on IP
-      try {
-        const useUkrainian = await shouldUseUkrainian();
-        const detectedLanguage: Language = useUkrainian ? 'ua' : 'en';
-        
-        setCurrentLanguage(detectedLanguage);
-        await i18n.changeLanguage(detectedLanguage);
-        localStorage.setItem(LANGUAGE_STORAGE_KEY, detectedLanguage);
-      } catch (error) {
-        console.error('Failed to detect language:', error);
-        // Fallback to English
-        setCurrentLanguage('en');
-        await i18n.changeLanguage('en');
+      // Apex `/` is the preferred English homepage — always render English here.
+      // Do not geolocate-swap content or redirect away; users pick UA via the switcher (/ua/).
+      setCurrentLanguage('en');
+      await i18n.changeLanguage('en');
+      if (!localStorage.getItem(LANGUAGE_STORAGE_KEY)) {
         localStorage.setItem(LANGUAGE_STORAGE_KEY, 'en');
       }
-
       setIsLoading(false);
     };
 
@@ -89,11 +63,15 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       pathSegments.shift();
     }
     
-    // Construct new path with new language
-    const newPath = pathSegments.length > 0 
-      ? `/${lang}/${pathSegments.join('/')}`
-      : `/${lang}`;
-    
+    // Construct new path with new language. English home prefers apex `/`.
+    // Marketing paths use trailing-slash form to match sitemap canonicals.
+    const newPath =
+      pathSegments.length > 0
+        ? `/${lang}/${pathSegments.join('/')}/`
+        : lang === 'en'
+          ? '/'
+          : `/${lang}/`;
+
     navigate(newPath);
   };
 

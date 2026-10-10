@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
 import { Calendar } from 'lucide-react';
+import { localePath } from '@/lib/localePath';
 
 export const UzhhorodNav = () => {
   const { t } = useTranslation();
@@ -57,7 +58,7 @@ export const UzhhorodNav = () => {
             <LanguageSwitcher isUzhhorodPage={true} />
             
             <Link
-              to={`/${currentLanguage}/events`}
+              to={localePath(currentLanguage, '/events')}
               className="relative flex items-center gap-2 px-4 md:px-5 py-2.5 bg-white border-2 border-gray-200 rounded-xl hover:bg-gradient-to-r hover:from-blue-50 hover:to-teal-50 hover:border-uzhhorod transition-all duration-300 group shadow-sm hover:shadow-md overflow-hidden btn-ripple"
             >
               <Calendar className="w-5 h-5 text-uzhhorod group-hover:scale-110 transition-transform duration-300" />

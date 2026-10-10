@@ -9,10 +9,11 @@ test.describe('SEO Tags', () => {
     expect(canonical).toBe('https://mission101.ai/');
   });
 
-  test('/en page should canonical to preferred English home (apex)', async ({ page }) => {
+  test('/en redirects to apex and shows preferred English home canonical', async ({ page }) => {
     await page.goto('/en');
     await page.waitForLoadState('networkidle');
-    
+    expect(new URL(page.url()).pathname).toBe('/');
+
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
     expect(canonical).toBe('https://mission101.ai/');
     const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
@@ -27,35 +28,40 @@ test.describe('SEO Tags', () => {
     expect(canonical).toBe('https://mission101.ai/ua/');
   });
 
-  test('/en/ trailing slash also canonicals to preferred English home', async ({ page }) => {
-    await page.goto('/en/');
-    await page.waitForLoadState('networkidle');
-    
+  test('/en/ redirect stub points at preferred English home', async ({ page, request }) => {
+    const staticRes = await request.get('/en/');
+    expect(staticRes.ok()).toBeTruthy();
+    const staticHtml = await staticRes.text();
+    expect(staticHtml).toContain('rel="canonical" href="https://mission101.ai/"');
+    expect(staticHtml).toContain("location.replace('/' + location.search + location.hash)");
+
+    await page.goto('/en/', { waitUntil: 'networkidle' });
+    expect(new URL(page.url()).pathname).toBe('/');
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
     expect(canonical).toBe('https://mission101.ai/');
   });
 
   test('hreflang tags should be present on all pages', async ({ page }) => {
-    const routes = ['/', '/en', '/ua'];
-    
+    const routes = ['/', '/ua/'];
+
     for (const route of routes) {
       await page.goto(route);
       await page.waitForLoadState('networkidle');
-      
+
       // Preferred English home is apex
       const enLink = await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute('href');
       expect(enLink).toBe('https://mission101.ai/');
-      
+
       const ukLink = await page.locator('link[rel="alternate"][hreflang="uk"]').getAttribute('href');
       expect(ukLink).toBe('https://mission101.ai/ua/');
-      
+
       const defaultLink = await page.locator('link[rel="alternate"][hreflang="x-default"]').getAttribute('href');
       expect(defaultLink).toBe('https://mission101.ai/');
     }
   });
 
   test('homepage keeps Organization + WebSite JSON-LD after hydration', async ({ page }) => {
-    await page.goto('/en/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'networkidle' });
 
     const schemaText = await page.locator('script[type="application/ld+json"]').textContent();
     expect(schemaText).toBeTruthy();
@@ -161,16 +167,16 @@ test.describe('SEO Tags', () => {
   });
 
   test('meta description should be present', async ({ page }) => {
-    await page.goto('/en');
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
-    
+
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description).toBeTruthy();
     expect(description!.length).toBeGreaterThan(50);
   });
 
   test('Open Graph tags should be present', async ({ page }) => {
-    await page.goto('/en');
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
     
     // Check og:title
@@ -191,7 +197,7 @@ test.describe('SEO Tags', () => {
   });
 
   test('Twitter Card tags should be present', async ({ page }) => {
-    await page.goto('/en');
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
     
     // Check twitter:card
@@ -212,32 +218,27 @@ test.describe('SEO Tags', () => {
   });
 
   test('page title should reflect current language', async ({ page }) => {
-    // English page
-    await page.goto('/en/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'networkidle' });
     let title = await page.title();
     expect(title).toContain('AI Automation');
 
-    // Ukrainian page
     await page.goto('/ua/', { waitUntil: 'networkidle' });
     title = await page.title();
     expect(title).toContain('ШІ-автоматизації');
   });
 
   test('HTML lang attribute should match language for SEO', async ({ page }) => {
-    // Test English
-    await page.goto('/en/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'networkidle' });
     let htmlLang = await page.locator('html').getAttribute('lang');
     expect(htmlLang).toBe('en');
-    
-    // Test Ukrainian
+
     await page.goto('/ua/', { waitUntil: 'networkidle' });
     htmlLang = await page.locator('html').getAttribute('lang');
     expect(htmlLang).toBe('uk');
   });
 
   test('og:locale should match language', async ({ page }) => {
-    // Test English
-    await page.goto('/en/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'networkidle' });
     let ogLocale = await page.locator('meta[property="og:locale"]').getAttribute('content');
     expect(ogLocale).toBe('en_US');
     

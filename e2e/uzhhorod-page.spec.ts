@@ -658,9 +658,9 @@ test.describe('Uzhhorod Landing Page', () => {
       await page.waitForLoadState('networkidle');
 
       const footer = page.locator('footer');
-      await expect(footer.locator('a[href="/en/products/image-resizer"]')).toBeVisible();
-      await expect(footer.locator('a[href="/en/products/legal"]')).toBeVisible();
-      await expect(footer.locator('a[href="/en/uzhhorod"]')).toBeVisible();
+      await expect(footer.locator('a[href="/en/products/image-resizer/"]')).toBeVisible();
+      await expect(footer.locator('a[href="/en/products/legal/"]')).toBeVisible();
+      await expect(footer.locator('a[href="/en/uzhhorod/"]')).toBeVisible();
     });
 
     test('should link to Image Resizer and Legal product pages in Ukrainian', async ({ page }) => {
@@ -668,9 +668,9 @@ test.describe('Uzhhorod Landing Page', () => {
       await page.waitForLoadState('networkidle');
 
       const footer = page.locator('footer');
-      await expect(footer.locator('a[href="/ua/products/image-resizer"]')).toBeVisible();
-      await expect(footer.locator('a[href="/ua/products/legal"]')).toBeVisible();
-      await expect(footer.locator('a[href="/ua/uzhhorod"]')).toBeVisible();
+      await expect(footer.locator('a[href="/ua/products/image-resizer/"]')).toBeVisible();
+      await expect(footer.locator('a[href="/ua/products/legal/"]')).toBeVisible();
+      await expect(footer.locator('a[href="/ua/uzhhorod/"]')).toBeVisible();
     });
   });
 });

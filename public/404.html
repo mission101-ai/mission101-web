@@ -8,8 +8,17 @@
       // https://github.com/rafgraph/spa-github-pages
       // Check if this is a valid language route first
       var path = window.location.pathname;
-      var validRoutes = ['/', '/en', '/en/', '/ua', '/ua/'];
-      
+
+      // Preferred English home is apex `/`. Collapse /en variants.
+      if (path === '/en' || path === '/en/') {
+        window.location.replace(
+          window.location.origin + '/' + window.location.search + window.location.hash
+        );
+        return;
+      }
+
+      var validRoutes = ['/', '/ua', '/ua/'];
+
       if (validRoutes.includes(path)) {
         // Valid route - redirect immediately without 404
         window.location.replace(window.location.origin + '/#' + path);
