@@ -10,7 +10,7 @@ test.describe('Image Resizer product pages', () => {
       await expect(page.getByTestId('image-resizer-logo')).toBeVisible();
       await expect(page.getByTestId('image-resizer-app-store-link')).toHaveAttribute(
         'href',
-        '#app-store-coming-soon'
+        'https://apps.apple.com/us/app/mission101-image-resizer/id6816647375'
       );
       await expect(page.getByTestId('image-resizer-play-store-link')).toHaveAttribute(
         'href',
@@ -23,6 +23,10 @@ test.describe('Image Resizer product pages', () => {
       expect(response?.ok()).toBeTruthy();
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Mission101 Image Resizer');
       await expect(page.getByTestId('image-resizer-support-email')).toHaveText('support@mission101.ai');
+      await expect(page.getByTestId('image-resizer-app-store-link')).toHaveAttribute(
+        'href',
+        'https://apps.apple.com/us/app/mission101-image-resizer/id6816647375'
+      );
     });
 
     test('English privacy page loads with key statements', async ({ page }) => {
