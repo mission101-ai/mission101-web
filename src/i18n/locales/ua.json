@@ -689,9 +689,9 @@
         ]
       },
       "storesTitle": "Завантажити застосунок",
-      "storesNote": "Android доступний в Google Play. Посилання на App Store з’явиться з релізом iOS.",
+      "storesNote": "iOS доступний в App Store. Android доступний в Google Play.",
       "appStoreLabel": "Завантажити в App Store",
-      "appStoreHref": "#app-store-coming-soon",
+      "appStoreHref": "https://apps.apple.com/us/app/mission101-image-resizer/id6816647375",
       "playStoreLabel": "Отримати в Google Play",
       "playStoreHref": "https://play.google.com/store/apps/details?id=ai.mission101.imageresizer",
       "logoAlt": "Іконка застосунку Mission101 Image Resizer"

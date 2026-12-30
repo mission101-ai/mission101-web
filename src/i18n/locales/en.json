@@ -689,9 +689,9 @@
         ]
       },
       "storesTitle": "Get the app",
-      "storesNote": "Android is available on Google Play. The App Store link will go live with the iOS release.",
+      "storesNote": "iOS is available on the App Store. Android is available on Google Play.",
       "appStoreLabel": "Download on the App Store",
-      "appStoreHref": "#app-store-coming-soon",
+      "appStoreHref": "https://apps.apple.com/us/app/mission101-image-resizer/id6816647375",
       "playStoreLabel": "Get it on Google Play",
       "playStoreHref": "https://play.google.com/store/apps/details?id=ai.mission101.imageresizer",
       "logoAlt": "Mission101 Image Resizer app icon"
