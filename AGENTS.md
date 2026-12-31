@@ -27,10 +27,12 @@ In `.agents/skills/`.
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install --only-shell chromium
 node .agents/skills/repo-map/map.mjs check
 npm run build
 CI=1 npm test
 ```
 
 **All tests, every time**: none skipped, none left out, none removed to get through. GitHub runs them again on each pull request and before publishing.
+
+`--only-shell chromium` is enough for the headless tests and the build's prerender. `npm run test:headed`, `test:ui` and `test:debug` need the full browser, once: `npx playwright install chromium`.

@@ -99,6 +99,8 @@ Verifies meta tags, canonical URLs, hreflang tags, and structured data:
 | `npm run test:headed` | Run tests with visible browser |
 | `npm run test:debug` | Run tests in debug mode |
 
+CI installs only the Chromium headless shell (`npx playwright install --with-deps --only-shell chromium`), which also runs the build's prerender pass. The visible-browser modes (`test:ui`, `test:headed`, `test:debug`) need the full Chromium installed locally: `npx playwright install chromium`.
+
 ---
 
 ## CI Integration
@@ -108,7 +110,7 @@ Tests run automatically in `.github/workflows/deploy.yml` on every push to `main
 1. **Checkout** → `actions/checkout@v4`
 2. **Setup Node.js** → `actions/setup-node@v4` (Node 20, npm cache)
 3. **Install dependencies** → `npm ci`
-4. **Install Playwright Browsers** → `npx playwright install --with-deps`
+4. **Install Playwright Browsers** → `npx playwright install --with-deps --only-shell chromium`
 5. **Build** → `npm run build`
 6. **Run Playwright tests** → `npm run test`
 7. **Upload Playwright Report** → Artifact `playwright-report` (retention: 30 days), uploaded even on failure (`if: always()`)
