@@ -12,7 +12,7 @@ A modern, multilingual landing page for Mission101 AI, built with React, TypeScr
 
 - **Latest Build**: ![Build Status](https://img.shields.io/github/actions/workflow/status/mission101-ai/mission101-web/deploy.yml?branch=main&label=build&logo=github)
 - **Deployment**: Automatic deployment to GitHub Pages on successful build
-- **Tests**: 61 E2E tests must pass before deployment
+- **Tests**: all E2E tests must pass before deployment
 - **View Workflow**: [GitHub Actions](https://github.com/mission101-ai/mission101-web/actions/workflows/deploy.yml)
 
 ## ✨ Features
@@ -29,7 +29,7 @@ A modern, multilingual landing page for Mission101 AI, built with React, TypeScr
 - **Light Theme**: Consistent light theme (`.light-theme`) across main and Uzhhorod pages
 - **Modern UI Components**: Built with shadcn-ui component library
 - **Type-Safe**: Full TypeScript implementation
-- **Automated Testing**: 61 comprehensive E2E tests with Playwright
+- **Automated Testing**: comprehensive E2E tests with Playwright
 - **CI/CD**: Automated deployment to GitHub Pages via GitHub Actions
 - **Custom Domain**: Deployed with SSL certificate on mission101.ai
 
@@ -68,7 +68,7 @@ npm install
 npm run dev
 ```
 
-The site will be available at `http://localhost:5173`
+The site will be available at `http://localhost:8080`
 
 ## 📜 Available Scripts
 
@@ -101,7 +101,7 @@ npm run lint:strict     # Run ESLint with zero warnings allowed
 
 ## 🧪 Testing
 
-61 E2E tests with Playwright cover routing, i18n, SEO, and page functionality. See [.wiki/testing/overview.md](.wiki/testing/overview.md) for test suites, coverage, and CI details.
+E2E tests with Playwright cover routing, i18n, SEO, and page functionality. See [.wiki/testing/overview.md](.wiki/testing/overview.md) for test suites, coverage, and CI details.
 
 ## 🌍 Internationalization
 
@@ -132,6 +132,8 @@ Vite, Tailwind, and TypeScript configs with path aliases, custom plugins, and pr
 Meta tags, Open Graph, Twitter Cards, canonical URLs, hreflang, sitemap, and JSON-LD structured data (Organization, LocalBusiness, WebSite, Service). See [.wiki/seo/setup.md](.wiki/seo/setup.md) for details.
 
 ## 🤝 Contributing
+
+Rules and skills for people and coding agents: [AGENTS.md](AGENTS.md).
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)

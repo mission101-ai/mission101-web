@@ -95,6 +95,9 @@ test.describe('Static body content (no JavaScript execution)', () => {
       if (msg.type() === 'error') errors.push(msg.text());
     });
 
+    // Fonts and analytics come from other sites. Whether those answer says nothing about hydration.
+    await page.route((url) => url.hostname !== 'localhost', (route) => route.fulfill({ status: 200, body: '' }));
+
     await page.goto('/en/services/marketing-automation/', { waitUntil: 'networkidle' });
 
     const relevant = errors.filter((message) => !/ERR_BLOCKED_BY_CLIENT/.test(message));

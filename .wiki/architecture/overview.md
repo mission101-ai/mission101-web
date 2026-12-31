@@ -125,22 +125,15 @@ import { useTranslation } from 'react-i18next';
 
 ## Build Process
 
-### Vite Plugin: `copy-index-to-lang-folders`
+### Vite plugin: `prerender-marketing-routes`
 
-[vite.config.ts](../../vite.config.ts) defines a custom plugin that runs in `closeBundle()` after Vite builds:
+[vite.config.ts](../../vite.config.ts) runs [scripts/prerender.mjs](../../scripts/prerender.mjs) after Vite has built:
 
-1. **Read built output** — `dist/index.html` (contains production asset paths)
-2. **Extract asset references** — regex for script (`/assets/*.js`) and style (`*.css`) tags
-3. **Copy prerendered HTML** — from `public/en/`, `public/ua/`, etc. into `dist/`
-4. **Inject assets** — replace dev script (`/src/main.tsx`) with production script; inject CSS and JS into each language-specific HTML
+1. **Routes** come from `getAllPrerenderRoutes()` in [scripts/seo-head.mjs](../../scripts/seo-head.mjs).
+2. **Each route is opened** in headless Chromium, with the built app.
+3. **The finished page is saved** as `dist/<path>/index.html`. The build fails when a page doesn't settle, has another canonical URL than expected, or is almost empty.
 
-**Target directories:**
-
-- `/en/`, `/ua/` — home pages
-- `/en/uzhhorod/`, `/ua/uzhhorod/` — Uzhhorod pages
-- `/en/services/<slug>/`, `/ua/services/<slug>/` — 6 service slugs × 2 languages = 12 service page directories
-
-**Result:** Each language route has its own physical HTML file in `dist/`, so search engines can crawl them directly (SEO-friendly URLs).
+**Result:** each route has its own HTML file with its full text, so search engines read it without JavaScript.
 
 ---
 
@@ -150,7 +143,7 @@ import { useTranslation } from 'react-i18next';
 
 - **Base:** `/`
 - **Dev server:** `::` (all interfaces), port 8080
-- **Plugins:** `@vitejs/plugin-react-swc`, `copy-index-to-lang-folders`, optional `componentTagger` in dev
+- **Plugins:** `@vitejs/plugin-react-swc`, `prerender-marketing-routes`, optional `componentTagger` in dev
 - **Aliases:** `@` → `./src`
 
 ### [tailwind.config.ts](../../tailwind.config.ts)
@@ -171,5 +164,5 @@ import { useTranslation } from 'react-i18next';
 ## References
 
 - [src/App.tsx](../../src/App.tsx) — routing and layout
-- [vite.config.ts](../../vite.config.ts) — build and copy-index plugin
+- [vite.config.ts](../../vite.config.ts) — build and prerender plugin
 - [README.md](../../README.md) — project overview, scripts, deployment
