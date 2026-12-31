@@ -1,6 +1,6 @@
 # Testing Overview
 
-The project includes comprehensive E2E testing with Playwright: **73 automated tests** covering routing, i18n, SEO, hash navigation, and page functionality.
+The project includes comprehensive E2E testing with Playwright (`npx playwright test --list` shows every test) covering routing, i18n, SEO, hash navigation, and page functionality.
 
 ---
 
