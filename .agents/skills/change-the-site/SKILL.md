@@ -19,7 +19,7 @@ description: Change what visitors or search engines see - a text, a link, a sect
 5. **A link inside the site**: `localePath(lang, '/events')`. It ends with a slash, else visitors and search engines take a detour.
 6. **A page that goes**: undo all of step 4, and ask in your answer whether the old address should lead somewhere.
 7. **A library**: change `package.json` and `package-lock.json` together with `npm install NAME@VERSION`, and raise the versions in `allowScripts` when they moved. A new major version is its own task: name it, don't do it along the way.
-8. Something visible: look at it. `npm run build`, then `npm run preview:static`, and take a picture with Playwright at 1280 and 390 pixels wide, in both languages. Ukrainian words are longer: does everything still fit?
+8. Something visible: look at it. `npm run build`, then `npm run preview:static`, and take a picture with Playwright at 1280 and 390 pixels wide, in both languages; then stop the server. Ukrainian words are longer: does everything still fit?
 9. Run `node .agents/skills/repo-map/map.mjs check`: it finds a key, route or sitemap entry that is missing on one side. Then `write-tests`.
 
 ## Do not
